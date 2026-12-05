@@ -1,0 +1,10 @@
+{
+  "name": "thu-chi-tuan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bảng thu chi theo tuần, tổng tuần và tổng tháng",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

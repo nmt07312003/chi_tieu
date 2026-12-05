@@ -1,0 +1,11 @@
+# Dữ liệu thu chi cá nhân — không đưa lên GitHub (app tự tạo lại khi chạy)
+data/
+
+# Node.js gọn nhẹ do start.cmd tự tải về
+.node/
+
+# Linh tinh
+node_modules/
+*.log
+.DS_Store
+Thumbs.db

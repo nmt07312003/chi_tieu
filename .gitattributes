@@ -1,0 +1,4 @@
+# Giữ nguyên kiểu xuống dòng Windows (CRLF) cho file chạy trên Windows,
+# để start.cmd vẫn chạy đúng khi tải về bằng "Download ZIP" trên GitHub.
+*.cmd -text
+*.ps1 -text

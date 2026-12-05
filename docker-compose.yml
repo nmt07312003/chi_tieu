@@ -1,0 +1,22 @@
+# App Thu Chi
+#   Bật:  docker compose up -d      (hoặc bấm đúp start.cmd)
+#   Tắt:  docker compose down       (hoặc bấm đúp stop.cmd)
+#   Mở:   http://localhost:5050
+# Dữ liệu nằm trong ./data/*.json, mỗi loại một file (sao lưu thư mục data là đủ).
+# Sửa giao diện trong ./public/index.html rồi tải lại trang là thấy, không cần build.
+# Đổi cổng: đặt biến môi trường PORT trước khi bật (vd: set PORT=5060).
+
+services:
+  thu-chi:
+    image: node:24-alpine
+    working_dir: /app
+    command: ['node', 'server.js']
+    environment:
+      # Trong Docker phải nghe mọi địa chỉ để nhận kết nối qua cổng bên dưới
+      - HOST=0.0.0.0
+    ports:
+      # Chỉ mở trên máy này. Không có mật khẩu, nên đừng mở ra mạng.
+      - '127.0.0.1:${PORT:-5050}:5050'
+    volumes:
+      - ./:/app
+    restart: unless-stopped
